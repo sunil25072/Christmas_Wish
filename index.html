@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Christmas Story for Rose</title>
+  <meta name="description" content="A 9:16 animated Christmas Story / Reel featuring Mochi & Chintu — made for Rose." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="story-locked">
+  <!-- Ambient Desktop Backdrop Aura -->
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="aura-blob a1"></div>
+    <div class="aura-blob a2"></div>
+    <div class="aura-blob a3"></div>
+  </div>
+
+  <!-- Centered 9:16 Vertical Story / Reel Card (Full-screen on Mobile!) -->
+  <main class="story-viewport" id="storyViewport" aria-label="Rose's animated Christmas Story">
+    <!-- Subtle Snow / Fireworks Canvas clipped inside the 9:16 Story -->
+    <canvas id="storyCanvas" aria-hidden="true"></canvas>
+
+    <!-- Background Slides Layer (Optional .jpg artwork + rich gradient fallbacks!) -->
+    <div class="bg-slides" id="bgSlides" aria-hidden="true">
+      <div class="bg-slide bg-0 active"><img src="assets/hero-castle.jpg" alt="" onerror="this.style.opacity='0'" /></div>
+      <div class="bg-slide bg-1"><img src="assets/starlight-sleigh.jpg" alt="" onerror="this.style.opacity='0'" /></div>
+      <div class="bg-slide bg-2"><img src="assets/enchanted-rose.jpg" alt="" onerror="this.style.opacity='0'" /></div>
+      <div class="bg-slide bg-3"><img src="assets/lantern-forest.jpg" alt="" onerror="this.style.opacity='0'" /></div>
+      <div class="bg-slide bg-4"><img src="assets/winter-hall.jpg" alt="" onerror="this.style.opacity='0'" /></div>
+      <div class="bg-slide bg-5"><img src="assets/castle-fireworks.jpg" alt="" onerror="this.style.opacity='0'" /></div>
+    </div>
+
+    <!-- Vignette + Soft Bottom Scrim -->
+    <div class="story-scrim" aria-hidden="true"></div>
+
+    <!-- Floating Lanterns Layer (visible on Slide 4) -->
+    <div class="story-lanterns" id="storyLanterns" aria-hidden="true"></div>
+
+    <!-- Floating Santa Sleigh (visible on Slide 2) -->
+    <div class="story-sleigh" id="storySleigh" aria-hidden="true">
+      <svg viewBox="0 0 260 72" width="210" height="58">
+        <path d="M2 46 Q28 32 54 44 T92 40" stroke="#ffe7a3" stroke-width="2.5" stroke-dasharray="4 5" fill="none" opacity="0.85"/>
+        <path d="M48 48 C48 34 62 32 76 32 L98 32 C104 32 108 38 110 46 L112 52 L54 52 C46 52 40 48 40 40" fill="#c92942" stroke="#ffd873" stroke-width="2.2" stroke-linejoin="round"/>
+        <path d="M36 58 Q46 62 56 58 L116 58 Q126 58 128 50" stroke="#ffd873" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <circle cx="80" cy="24" r="6.5" fill="#ffe1c6"/>
+        <path d="M72 21 Q80 8 92 18 Z" fill="#c92942"/>
+        <circle cx="93" cy="18" r="2.5" fill="#fff"/>
+        <path d="M71 34 C72 27 88 27 90 34 Z" fill="#c92942"/>
+        <path d="M108 36 Q138 30 162 34 L214 30" stroke="#fae4a6" stroke-width="1.3" fill="none"/>
+        <g transform="translate(150,22)">
+          <ellipse cx="14" cy="16" rx="11" ry="6" fill="#ffd98a"/>
+          <path d="M22 14 L27 5 L34 6 L31 11 L25 16 Z" fill="#ffd98a"/>
+          <path d="M7 20 L2 28 M11 21 L9 29 M19 20 L22 29 M23 19 L28 26" stroke="#ffd98a" stroke-width="2" stroke-linecap="round"/>
+        </g>
+        <g transform="translate(204,16)">
+          <ellipse cx="14" cy="16" rx="11" ry="6" fill="#ffe5a3"/>
+          <path d="M22 14 L27 5 L34 6 L31 11 L25 16 Z" fill="#ffe5a3"/>
+          <path d="M7 20 L2 28 M11 21 L9 29 M19 20 L22 29 M23 19 L28 26" stroke="#ffe5a3" stroke-width="2" stroke-linecap="round"/>
+          <circle cx="34.5" cy="7" r="2.4" fill="#ff4765"/>
+        </g>
+      </svg>
+    </div>
+
+    <!-- Top Instagram-Style Progress Bars + Header -->
+    <header class="story-header">
+      <div class="progress-bars" id="progressBars" aria-label="Story progress">
+        <div class="seg"><span class="seg-fill"></span></div>
+        <div class="seg"><span class="seg-fill"></span></div>
+        <div class="seg"><span class="seg-fill"></span></div>
+        <div class="seg"><span class="seg-fill"></span></div>
+        <div class="seg"><span class="seg-fill"></span></div>
+        <div class="seg"><span class="seg-fill"></span></div>
+      </div>
+
+      <div class="header-row">
+        <div class="author">
+          <div class="avatar" aria-hidden="true">🌹</div>
+          <div class="author-meta">
+            <span class="handle">christmas.for.rose</span>
+            <span class="timestamp" id="slideLabel">01 &middot; Surprise Drop</span>
+          </div>
+        </div>
+
+        <div class="header-actions">
+          <button type="button" class="hdr-btn" id="playPauseBtn" aria-label="Pause or play story">
+            <span id="ppIcon">❚❚</span>
+          </button>
+          <button type="button" class="hdr-btn" id="soundBtn" aria-label="Toggle music" aria-pressed="false">
+            <span id="soundIcon">🔊</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Invisible Left/Right Tap Navigation Zones -->
+    <button type="button" class="tap-zone prev" id="tapPrev" aria-label="Previous slide"></button>
+    <button type="button" class="tap-zone next" id="tapNext" aria-label="Next slide"></button>
+
+    <!-- 6 Vertical Story Slides Content -->
+    <div class="slides-deck" id="slidesDeck">
+      <!-- SLIDE 1: Cover Hook -->
+      <section class="slide active" data-slide="0">
+        <div class="slide-badge">🎄 Special Reel</div>
+        <h1 class="story-hero-title">
+          <span class="small-top">Merry Christmas,</span>
+          <span class="big-rose">Rose!</span>
+        </h1>
+        <p class="story-caption-pill">Mochi &amp; Chintu hijacked this screen to wish you the best holiday ever ✨</p>
+      </section>
+
+      <!-- SLIDE 2: Sleigh Flyby -->
+      <section class="slide" data-slide="1">
+        <div class="slide-badge">🛷 Live Sighting</div>
+        <h2 class="slide-heading">Santa Just Flew Past!</h2>
+        <p class="story-caption-pill">Mochi fired up the copter hat to make sure your gifts land on the VIP list.</p>
+      </section>
+
+      <!-- SLIDE 3: Rose Tribute -->
+      <section class="slide" data-slide="2">
+        <div class="slide-badge">🌹 Main Character</div>
+        <div class="rose-glow-card">
+          <div class="rose-emoji" aria-hidden="true">🌹</div>
+          <p class="rose-line">One glowing rose in the winter snow...</p>
+          <p class="rose-punch">still not half as iconic as you.</p>
+        </div>
+      </section>
+
+      <!-- SLIDE 4: Interactive Wish Poll Sticker! -->
+      <section class="slide" data-slide="3">
+        <div class="slide-badge">🏮 Tap Your Vibe</div>
+        <h2 class="slide-heading">Pick Your 2027 Wish</h2>
+        <div class="poll-sticker" id="pollSticker" role="group" aria-label="Pick your 2027 Christmas wish">
+          <button type="button" class="poll-opt" data-pct="92">
+            <span class="poll-bar"></span>
+            <span class="poll-text">✈️ Wild, fun adventures</span>
+            <span class="poll-pct">92%</span>
+          </button>
+          <button type="button" class="poll-opt" data-pct="96">
+            <span class="poll-bar"></span>
+            <span class="poll-text">🍕 Endless cake &amp; good food</span>
+            <span class="poll-pct">96%</span>
+          </button>
+          <button type="button" class="poll-opt" data-pct="100">
+            <span class="poll-bar"></span>
+            <span class="poll-text">😌 Zero stress &amp; big laughs</span>
+            <span class="poll-pct">100%</span>
+          </button>
+          <p class="poll-hint" id="pollHint">Tap one to launch wish lanterns!</p>
+        </div>
+      </section>
+
+      <!-- SLIDE 5: Checklist Vibe Check -->
+      <section class="slide" data-slide="4">
+        <div class="slide-badge">☕ Holiday Check</div>
+        <div class="checklist-sticker">
+          <h3>Rose’s Winter Starter Pack</h3>
+          <ul>
+            <li><span class="chk">✔</span> Good laughs &amp; loud playlists</li>
+            <li><span class="chk">✔</span> Cozy lights &amp; hot cocoa</li>
+            <li><span class="chk">✔</span> Zero boring weekends</li>
+            <li><span class="chk">✔</span> An unforgettable 2027</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- SLIDE 6: Grand Finale Card -->
+      <section class="slide" data-slide="5">
+        <div class="slide-badge">🎆 Grand Finale</div>
+        <h2 class="story-hero-title finale">
+          <span class="small-top">Stay Awesome,</span>
+          <span class="big-rose">Rose!</span>
+        </h2>
+        <p class="story-caption-pill">Wishing you the loudest laughs &amp; happiest holidays 🎉</p>
+        <div class="finale-btns">
+          <button type="button" class="reel-btn gold" id="replayBtn">↺ Replay Story</button>
+          <button type="button" class="reel-btn glass" id="fireworksBtn">🎆 Fireworks</button>
+        </div>
+      </section>
+    </div>
+
+    <!-- Cute Anime-Comedy Characters inside the Story Frame -->
+    <div class="cast-stage" aria-hidden="false">
+      <!-- MOCHI (Round Gadget-Cat Buddy) -->
+      <button type="button" class="mini-char mochi" id="charMochi" aria-label="Tap Mochi for a gadget surprise">
+        <div class="char-bubble" id="mochiBubble">Hi Rose!</div>
+        <div class="gadget-float" id="gadgetFloat" aria-hidden="true">🎁</div>
+        <svg viewBox="0 0 170 185" class="mini-svg mochi-svg">
+          <g class="copter" id="copter">
+            <rect x="82" y="10" width="6" height="18" rx="3" fill="#ffcf33" stroke="#1f2533" stroke-width="2.4"/>
+            <ellipse class="blade" cx="85" cy="10" rx="28" ry="4.5" fill="#ffe47a" stroke="#1f2533" stroke-width="2"/>
+          </g>
+          <ellipse cx="64" cy="162" rx="16" ry="9" fill="#fff" stroke="#1f2533" stroke-width="3.4"/>
+          <ellipse cx="106" cy="162" rx="16" ry="9" fill="#fff" stroke="#1f2533" stroke-width="3.4"/>
+          <g class="m-arm-l">
+            <path d="M44 106 L18 92" stroke="#1f2533" stroke-width="28" stroke-linecap="round"/>
+            <path d="M44 106 L18 92" stroke="#1fa2ff" stroke-width="22" stroke-linecap="round"/>
+            <circle cx="17" cy="91" r="13" fill="#fff" stroke="#1f2533" stroke-width="3.2"/>
+          </g>
+          <g class="m-arm-r">
+            <path d="M126 106 L152 88" stroke="#1f2533" stroke-width="28" stroke-linecap="round"/>
+            <path d="M126 106 L152 88" stroke="#1fa2ff" stroke-width="22" stroke-linecap="round"/>
+            <circle cx="153" cy="87" r="13" fill="#fff" stroke="#1f2533" stroke-width="3.2"/>
+          </g>
+          <ellipse cx="85" cy="128" rx="46" ry="38" fill="#1fa2ff" stroke="#1f2533" stroke-width="3.5"/>
+          <ellipse cx="85" cy="130" rx="34" ry="28" fill="#fff" stroke="#1f2533" stroke-width="2.6"/>
+          <path d="M60 128 C60 152 110 152 110 128 Z" fill="#fff7d6" stroke="#1f2533" stroke-width="2.8"/>
+          <path d="M48 96 Q85 110 122 96" stroke="#eb2f4b" stroke-width="11" stroke-linecap="round" fill="none"/>
+          <circle cx="85" cy="108" r="11" fill="#ffd23d" stroke="#1f2533" stroke-width="2.8"/>
+          <circle cx="85" cy="111" r="2.8" fill="#1f2533"/>
+          <path d="M42 46 L34 22 L60 34 Z" fill="#1fa2ff" stroke="#1f2533" stroke-width="3.2" stroke-linejoin="round"/>
+          <path d="M128 46 L136 22 L110 34 Z" fill="#1fa2ff" stroke="#1f2533" stroke-width="3.2" stroke-linejoin="round"/>
+          <ellipse cx="85" cy="64" rx="49" ry="42" fill="#1fa2ff" stroke="#1f2533" stroke-width="3.6"/>
+          <ellipse cx="85" cy="70" rx="40" ry="32" fill="#fff" stroke="#1f2533" stroke-width="2.6"/>
+          <g class="eyes">
+            <ellipse cx="70" cy="48" rx="12" ry="15" fill="#fff" stroke="#1f2533" stroke-width="2.8"/>
+            <ellipse cx="100" cy="48" rx="12" ry="15" fill="#fff" stroke="#1f2533" stroke-width="2.8"/>
+            <ellipse cx="74" cy="49" rx="5.5" ry="7.2" fill="#1f2533"/>
+            <ellipse cx="96" cy="49" rx="5.5" ry="7.2" fill="#1f2533"/>
+            <circle cx="72" cy="46" r="2.2" fill="#fff"/>
+            <circle cx="94" cy="46" r="2.2" fill="#fff"/>
+          </g>
+          <circle cx="85" cy="61" r="8.2" fill="#ff3b5c" stroke="#1f2533" stroke-width="2.6"/>
+          <line x1="85" y1="69" x2="85" y2="79" stroke="#1f2533" stroke-width="2.5"/>
+          <path d="M56 76 Q85 101 114 76" fill="#ff5470" stroke="#1f2533" stroke-width="2.8" stroke-linecap="round"/>
+          <g stroke="#1f2533" stroke-width="2.2" stroke-linecap="round">
+            <line x1="36" y1="62" x2="58" y2="66"/><line x1="32" y1="72" x2="56" y2="73"/><line x1="37" y1="83" x2="58" y2="79"/>
+            <line x1="134" y1="62" x2="112" y2="66"/><line x1="138" y1="72" x2="114" y2="73"/><line x1="133" y1="83" x2="112" y2="79"/>
+          </g>
+        </svg>
+      </button>
+
+      <!-- CHINTU (Cheeky Dancing Kid) -->
+      <button type="button" class="mini-char chintu" id="charChintu" aria-label="Tap Chintu to dance">
+        <div class="char-bubble" id="chintuBubble">Party!</div>
+        <svg viewBox="0 0 150 185" class="mini-svg chintu-svg">
+          <g class="c-legs">
+            <rect x="54" y="138" width="13" height="22" rx="6" fill="#ffd9b3" stroke="#1f2533" stroke-width="3"/>
+            <ellipse cx="58" cy="161" rx="12" ry="7" fill="#ffd43b" stroke="#1f2533" stroke-width="3"/>
+            <rect x="83" y="138" width="13" height="22" rx="6" fill="#ffd9b3" stroke="#1f2533" stroke-width="3"/>
+            <ellipse cx="92" cy="161" rx="12" ry="7" fill="#ffd43b" stroke="#1f2533" stroke-width="3"/>
+          </g>
+          <path class="c-arm-l" d="M46 104 Q22 92 20 74" stroke="#1f2533" stroke-width="19" stroke-linecap="round" fill="none"/>
+          <path class="c-arm-l" d="M46 104 Q22 92 20 74" stroke="#ffd9b3" stroke-width="13.5" stroke-linecap="round" fill="none"/>
+          <circle class="c-arm-l" cx="20" cy="72" r="8" fill="#ffd9b3" stroke="#1f2533" stroke-width="2.8"/>
+          <path class="c-arm-r" d="M104 104 Q128 88 132 66" stroke="#1f2533" stroke-width="19" stroke-linecap="round" fill="none"/>
+          <path class="c-arm-r" d="M104 104 Q128 88 132 66" stroke="#ffd9b3" stroke-width="13.5" stroke-linecap="round" fill="none"/>
+          <circle class="c-arm-r" cx="132" cy="64" r="8" fill="#ffd9b3" stroke="#1f2533" stroke-width="2.8"/>
+          <path d="M44 96 L106 96 L104 128 L46 128 Z" fill="#ff3b4f" stroke="#1f2533" stroke-width="3.2" stroke-linejoin="round"/>
+          <path d="M75 104 L77.5 110 L84 110.5 L79 114.5 L80.5 121 L75 117.5 L69.5 121 L71 114.5 L66 110.5 L72.5 110 Z" fill="#ffe156"/>
+          <path d="M46 126 L104 126 L108 148 L79 148 L75 137 L71 148 L42 148 Z" fill="#ffd93b" stroke="#1f2533" stroke-width="3.2" stroke-linejoin="round"/>
+          <circle cx="34" cy="64" r="9.5" fill="#ffd9b3" stroke="#1f2533" stroke-width="3"/>
+          <circle cx="116" cy="64" r="9.5" fill="#ffd9b3" stroke="#1f2533" stroke-width="3"/>
+          <path d="M36 58 C34 32 54 22 75 22 C96 22 116 32 114 58 C122 76 110 98 75 98 C40 98 28 76 36 58 Z" fill="#ffd9b3" stroke="#1f2533" stroke-width="3.4"/>
+          <path d="M38 48 C40 24 62 18 75 18 C92 18 110 26 112 48 C100 36 86 38 75 34 C62 38 48 36 38 48 Z" fill="#1d222e"/>
+          <path d="M40 34 Q68 2 116 14 Q124 22 128 38 Q112 34 108 32 Q76 18 40 34 Z" fill="#e62e45" stroke="#1f2533" stroke-width="3" stroke-linejoin="round"/>
+          <rect x="34" y="29" width="80" height="12" rx="6" fill="#fffaf0" stroke="#1f2533" stroke-width="2.8"/>
+          <circle cx="129" cy="41" r="8" fill="#fffaf0" stroke="#1f2533" stroke-width="2.8"/>
+          <g class="brows">
+            <path d="M46 53 Q57 44 68 52" stroke="#161922" stroke-width="7.5" stroke-linecap="round" fill="none"/>
+            <path d="M82 52 Q93 44 104 53" stroke="#161922" stroke-width="7.5" stroke-linecap="round" fill="none"/>
+          </g>
+          <g class="eyes">
+            <ellipse cx="58" cy="65" rx="7.5" ry="9" fill="#fff" stroke="#1f2533" stroke-width="2.5"/>
+            <ellipse cx="92" cy="65" rx="7.5" ry="9" fill="#fff" stroke="#1f2533" stroke-width="2.5"/>
+            <circle cx="60" cy="66" r="4.2" fill="#161922"/><circle cx="90" cy="66" r="4.2" fill="#161922"/>
+            <circle cx="58.5" cy="64" r="1.5" fill="#fff"/><circle cx="88.5" cy="64" r="1.5" fill="#fff"/>
+          </g>
+          <ellipse cx="46" cy="77" rx="7.5" ry="4.5" fill="#ff8ea4" opacity="0.72"/>
+          <ellipse cx="104" cy="77" rx="7.5" ry="4.5" fill="#ff8ea4" opacity="0.72"/>
+          <path d="M62 80 Q75 94 88 80 Q75 83 62 80 Z" fill="#ff4765" stroke="#1f2533" stroke-width="2.6" stroke-linejoin="round"/>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Floating Reaction Stream Layer -->
+    <div class="reaction-stream" id="reactionStream" aria-hidden="true"></div>
+
+    <!-- Bottom Instagram-Style Emoji Reaction Bar -->
+    <footer class="story-footer" aria-label="Quick reactions">
+      <div class="reaction-bar">
+        <button type="button" class="react-btn" data-emoji="❤️" aria-label="Send heart reaction">❤️</button>
+        <button type="button" class="react-btn" data-emoji="🎄" aria-label="Send tree reaction">🎄</button>
+        <button type="button" class="react-btn" data-emoji="😂" aria-label="Send laugh reaction">😂</button>
+        <button type="button" class="react-btn" data-emoji="✨" aria-label="Send sparkle reaction">✨</button>
+        <button type="button" class="react-btn" data-emoji="🎁" aria-label="Send gift reaction">🎁</button>
+      </div>
+      <p class="tap-tip">Tap left / right to switch slides &middot; Hold to pause</p>
+    </footer>
+
+    <!-- Opening Start Gate (unlocks audio cleanly on first tap!) -->
+    <div class="open-gate" id="openGate">
+      <div class="gate-card">
+        <div class="gate-ring-avatar">🌹</div>
+        <p class="gate-kicker">Christmas Story &middot; 6 Slides</p>
+        <h2 class="gate-title">For Rose</h2>
+        <p class="gate-desc">With Mochi, Chintu, wish polls &amp; fireworks — built like a Reel!</p>
+        <button type="button" class="gate-btn" id="openStoryBtn">
+          <span>▶ Tap to Watch</span>
+        </button>
+      </div>
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
